@@ -9,8 +9,8 @@ class Program
 {
     static async Task Main(string[] args)
     {
-        string endpoint = "https://ai102-practice-testtt.cognitiveservices.azure.com/";
-        string apiKey = "ARnJPnBtTXuRRJYvRpS25N0VGGQ45V8uiA6gF7Ug6gZH4QIGCsppJQQJ99BHACYeBjFXJ3w3AAAAACOGACZZ";
+        string endpoint = "";
+        string apiKey = "";
 
         AzureKeyCredential credential = new AzureKeyCredential(apiKey);
 
