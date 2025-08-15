@@ -58,5 +58,40 @@ class Program
         {
             Console.WriteLine($"An error occurred: {ex.Message}");
         }
+
+        //Run a multi-turn conversation
+        List<ChatMessage> multiTurn= new List<ChatMessage>()
+        {
+            new SystemChatMessage("You are a helpful assistant."),
+            new UserChatMessage("I am going to Paris, what should I see?"),
+        };
+
+        var multiTurnResponse = chatClient.CompleteChat(multiTurn);
+        System.Console.WriteLine(multiTurnResponse.Value.Content[0].Text);
+        // Append the model response to the chat history.
+        multiTurn.Add(new AssistantChatMessage(multiTurnResponse.Value.Content[0].Text));
+        // Append new user question.
+        multiTurn.Add(new UserChatMessage("What is so great about #1?"));
+
+        multiTurnResponse = chatClient.CompleteChat(multiTurn);
+        System.Console.WriteLine(multiTurnResponse.Value.Content[0].Text);
+
+        //Stream the output
+        List<ChatMessage> messagesForStream = new List<ChatMessage>()
+        {
+            new SystemChatMessage("You are a helpful assistant."),
+            new UserChatMessage("I am going to Paris, what should I see?"),
+        };
+
+        var response = chatClient.CompleteChatStreaming(messagesForStream);
+
+        foreach (StreamingChatCompletionUpdate update in response)
+        {
+            foreach (ChatMessageContentPart updatePart in update.ContentUpdate)
+            {
+                System.Console.Write(updatePart.Text);
+            }
+        }
+        System.Console.WriteLine("");
     }
 }
